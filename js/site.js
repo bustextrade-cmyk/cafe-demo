@@ -115,6 +115,11 @@
     let sub = cartSubtotal();
     let discount = 0;
     const notes = [];
+    const fulfillment = document.querySelector('input[name="fulfillment"]:checked')?.value || "delivery";
+
+    if (!sub) {
+      return { sub: 0, discount: 0, delivery: 0, total: 0, notes, fulfillment };
+    }
 
     if (isHappyHour()) {
       let sweet = 0;
@@ -130,11 +135,10 @@
     }
 
     const after = Math.max(0, sub - discount);
-    const fulfillment = document.querySelector('input[name="fulfillment"]:checked')?.value || "delivery";
     let delivery = 0;
     if (fulfillment === "delivery") {
       delivery = after >= cafe.freeDeliveryFrom ? 0 : cafe.deliveryFee;
-      if (delivery === 0 && after > 0) notes.push("Доставка бесплатно");
+      if (delivery === 0) notes.push("Доставка бесплатно");
     }
     return { sub, discount, delivery, total: after + delivery, notes, fulfillment };
   };
@@ -166,6 +170,8 @@
     cartBarSum.textContent = money(totals.total);
     cartBar.classList.toggle("is-visible", count > 0);
     cartBar.setAttribute("aria-hidden", count ? "false" : "true");
+    if (count) cartBar.removeAttribute("inert");
+    else cartBar.setAttribute("inert", "");
 
     if (!count) {
       cartItems.innerHTML = `<div class="cart-empty"><p>Корзина пуста</p><p style="margin-top:8px;font-size:.9rem">Добавьте блюда из меню</p></div>`;
