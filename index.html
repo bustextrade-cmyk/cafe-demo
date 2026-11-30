@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Полдень — кафе в Донецке · демо онлайн-заказ</title>
+  <meta name="description" content="Демо-сайт кафе «Полдень»: меню, новинки, акции и заказ с телефона. Пример для клиента @Glebvassss.">
+  <meta name="theme-color" content="#ebebe8">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-size='18' font-weight='900' fill='%23ebebe8' text-anchor='middle'%3EП%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="logo" href="#top">Полдень</a>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" id="header-cart" aria-label="Открыть корзину">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span class="icon-btn__badge" id="header-cart-badge" data-count="0"></span>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Открыть меню">
+        <span class="menu-btn__text">Меню</span>
+        <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-panel" id="nav-panel" hidden>
+    <nav aria-label="Мобильная навигация">
+      <a href="#news"><span>01</span>Новинки</a>
+      <a href="#menu"><span>02</span>Меню</a>
+      <a href="#promos"><span>03</span>Акции</a>
+      <a href="#about"><span>04</span>О кафе</a>
+      <a href="#contacts"><span>05</span>Контакты</a>
+    </nav>
+    <div class="nav-panel__foot">
+      <a class="btn dark" href="https://t.me/Glebvassss" target="_blank" rel="noopener noreferrer">
+        Написать в Telegram
+        <span class="dot" aria-hidden="true"><span>↗</span></span>
+      </a>
+      <button class="btn" type="button" data-open-cart>Открыть корзину</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__media" data-reveal>
+        <img
+          src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=75"
+          alt="Интерьер кафе: столики у окна и чашки кофе"
+          width="1200"
+          height="1500"
+          fetchpriority="high"
+        >
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Кафе · Донецк · демо</p>
+          <h1>Полдень</h1>
+          <p class="hero__tag">Завтраки, боулы и кофе — заказ с телефона за минуту</p>
+          <div class="hero__actions">
+            <a class="btn dark" href="#menu">
+              Заказать
+              <span class="dot" aria-hidden="true"><span>↓</span></span>
+            </a>
+            <a class="btn" href="#about">О кафе</a>
+          </div>
+        </div>
+      </div>
+      <p class="hero__meta" data-reveal>
+        <span>ул. Артёма, 124</span>
+        <span>08:00–22:00</span>
+        <span>Доставка и самовывоз</span>
+      </p>
+      <p class="demo-banner" data-reveal>
+        Демо для клиента Telegram <a href="https://t.me/Glebvassss" target="_blank" rel="noopener noreferrer">@Glebvassss</a>.
+        Название, адрес, меню и цены — примерные (не найдены в открытых источниках).
+      </p>
+    </section>
+
+    <section class="section" id="news">
+      <div class="wrap section__head" data-reveal>
+        <p class="section__label">Новинки</p>
+        <h2>Свежее в меню</h2>
+        <p class="section__lead">Блюда с бейджем NEW — листайте в сторону одной рукой.</p>
+      </div>
+      <div class="news-scroll" id="news-list" data-reveal></div>
+    </section>
+
+    <section class="section" id="promos">
+      <div class="wrap" data-reveal>
+        <div class="section__head">
+          <p class="section__label">Акции и скидки</p>
+          <h2>Выгоднее сегодня</h2>
+          <p class="section__lead">Комбо, первый заказ и счастливые часы — примеры для демо.</p>
+        </div>
+        <div class="promo-grid" id="promo-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="wrap section__head" data-reveal>
+        <p class="section__label">Меню</p>
+        <h2>Выберите блюда</h2>
+        <p class="section__lead">Категории сверху, «+» добавляет в корзину. Цены примерные.</p>
+      </div>
+      <div class="cat-bar">
+        <div class="cat-scroll" id="cat-bar" role="tablist" aria-label="Категории меню"></div>
+      </div>
+      <div class="wrap" id="menu-root"></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div data-reveal>
+          <p class="section__label">О кафе</p>
+          <h2>Место на весь полдень</h2>
+          <p class="section__lead" id="about-text"></p>
+        </div>
+        <aside class="about-card" data-reveal>
+          <p class="section__label" style="opacity:.7;color:inherit">Детали</p>
+          <dl id="about-meta"></dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap" data-reveal>
+        <div class="section__head">
+          <p class="section__label">Контакты</p>
+          <h2>Как нас найти</h2>
+          <p class="section__lead">Карта и адрес — заглушка для демо. Координаты ориентировочные по центру Донецка.</p>
+        </div>
+        <div class="map-frame">
+          <iframe
+            id="map-frame"
+            title="Карта — примерное расположение"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="contact-actions">
+          <a class="btn dark" id="tg-link" href="https://t.me/Glebvassss" target="_blank" rel="noopener noreferrer">
+            Написать в Telegram
+            <span class="dot" aria-hidden="true"><span>↗</span></span>
+          </a>
+          <a class="btn" id="phone-link" href="tel:+79490001234">Позвонить</a>
+          <a class="btn" id="map-link" href="#" target="_blank" rel="noopener noreferrer">Открыть карту</a>
+        </div>
+        <p class="footnote">
+          Заказ с сайта открывает Telegram с текстом заявки (заглушка без сервера).
+          Реальный бот и оплата подключаются отдельно.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Полдень</strong> · демо-сайт для показа клиенту</p>
+      <p style="margin-top:6px">Стек как у BUSTEX / РА Антарес · Unbounded + Manrope · статический HTML/CSS/JS</p>
+    </div>
+  </footer>
+
+  <div class="cart-bar" id="cart-bar" aria-hidden="true">
+    <button class="cart-bar__btn" type="button" data-open-cart>
+      <span>Корзина</span>
+      <span class="cart-bar__count" id="cart-bar-count">0 позиций</span>
+      <span class="cart-bar__sum" id="cart-bar-sum">0 ₽</span>
+    </button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="cart-drawer" aria-hidden="true" role="dialog" aria-labelledby="cart-title">
+    <div class="drawer__handle" aria-hidden="true"></div>
+    <div class="drawer__head">
+      <h2 id="cart-title">Корзина</h2>
+      <button class="drawer__close" type="button" id="drawer-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="drawer__body">
+      <div id="cart-items"></div>
+      <div class="cart-totals" id="cart-totals" hidden></div>
+
+      <form class="order-form" id="order-form" hidden>
+        <h3>Оформление заказа</h3>
+        <div class="field">
+          <label for="order-name">Имя</label>
+          <input id="order-name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="order-phone">Телефон</label>
+          <input id="order-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 …">
+        </div>
+        <div class="field">
+          <span class="sr-only">Способ получения</span>
+          <div class="segment" role="radiogroup" aria-label="Способ получения">
+            <label><input type="radio" name="fulfillment" value="delivery" checked> Доставка</label>
+            <label><input type="radio" name="fulfillment" value="pickup"> Самовывоз</label>
+          </div>
+        </div>
+        <div class="field" id="address-field">
+          <label for="order-address">Адрес доставки</label>
+          <input id="order-address" name="address" type="text" autocomplete="street-address" placeholder="Улица, дом, квартира">
+        </div>
+        <div class="field">
+          <label for="order-time">Время</label>
+          <input id="order-time" name="time" type="text" placeholder="Как можно скорее / к 14:00">
+        </div>
+        <div class="field">
+          <label for="order-comment">Комментарий</label>
+          <textarea id="order-comment" name="comment" placeholder="Без лука, домофон…"></textarea>
+        </div>
+        <button class="btn dark btn--block" type="submit">
+          Отправить в Telegram
+          <span class="dot" aria-hidden="true"><span>↗</span></span>
+        </button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=1"></script>
+  <script src="js/site.js?v=1"></script>
+</body>
+</html>
