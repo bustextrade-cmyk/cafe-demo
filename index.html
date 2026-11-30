@@ -12,10 +12,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <a class="logo" href="#top">Полдень</a>
@@ -77,9 +78,16 @@
         <span>Доставка и самовывоз</span>
       </p>
       <p class="demo-banner" data-reveal>
-        Демо для клиента Telegram <a href="https://t.me/Glebvassss" target="_blank" rel="noopener noreferrer">@Glebvassss</a>.
-        Название, адрес, меню и цены — примерные (не найдены в открытых источниках).
+        Заказ уходит на сайт — кафе видит его в <a href="/admin">админке</a>.
+        Демо для <a href="https://t.me/Glebvassss" target="_blank" rel="noopener noreferrer">@Glebvassss</a>
+        · название и меню примерные.
       </p>
+      <div class="quick-row" data-reveal>
+        <a class="quick" href="#menu"><span>01</span>Меню</a>
+        <a class="quick" href="#promos"><span>02</span>Акции</a>
+        <button class="quick" type="button" data-open-cart><span>03</span>Корзина</button>
+        <a class="quick" href="#contacts"><span>04</span>Адрес</a>
+      </div>
     </section>
 
     <section class="section" id="news">
@@ -153,8 +161,8 @@
           <a class="btn" id="map-link" href="#" target="_blank" rel="noopener noreferrer">Открыть карту</a>
         </div>
         <p class="footnote">
-          Заказ с сайта открывает Telegram с текстом заявки (заглушка без сервера).
-          Реальный бот и оплата подключаются отдельно.
+          Заказы сохраняются на сайте и видны в <a href="/admin">админке</a>
+          (логин admin / admin123). Оплата и уведомления в Telegram можно подключить отдельно.
         </p>
       </div>
     </section>
@@ -163,7 +171,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Полдень</strong> · демо-сайт для показа клиенту</p>
-      <p style="margin-top:6px">Стек как у BUSTEX / РА Антарес · Unbounded + Manrope · статический HTML/CSS/JS</p>
+      <p class="credit" style="margin-top:10px">Демо-сайт сделал <a href="https://t.me/bust1x" target="_blank" rel="noopener noreferrer">@bust1x</a></p>
     </div>
   </footer>
 
@@ -188,13 +196,14 @@
 
       <form class="order-form" id="order-form" hidden>
         <h3>Оформление заказа</h3>
+        <p class="order-form__hint">Заказ сразу появится у кафе на сайте. Доставка и самовывоз — здесь.</p>
         <div class="field">
           <label for="order-name">Имя</label>
           <input id="order-name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться">
         </div>
         <div class="field">
           <label for="order-phone">Телефон</label>
-          <input id="order-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 …">
+          <input id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 …">
         </div>
         <div class="field">
           <span class="sr-only">Способ получения</span>
@@ -215,18 +224,25 @@
           <label for="order-comment">Комментарий</label>
           <textarea id="order-comment" name="comment" placeholder="Без лука, домофон…"></textarea>
         </div>
-        <button class="btn dark btn--block" type="submit">
-          Отправить в Telegram
-          <span class="dot" aria-hidden="true"><span>↗</span></span>
+        <button class="btn dark btn--block" type="submit" id="order-submit">
+          Оформить заказ
+          <span class="dot" aria-hidden="true"><span>✓</span></span>
         </button>
         <p class="form-status" id="form-status" role="status"></p>
       </form>
+
+      <div class="order-success" id="order-success" hidden>
+        <div class="order-success__mark" aria-hidden="true">✓</div>
+        <h3>Заказ принят</h3>
+        <p id="order-success-text">Мы уже видим его в админке кафе.</p>
+        <button class="btn dark btn--block" type="button" id="order-success-close">Отлично</button>
+      </div>
     </div>
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/site.js?v=2"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/site.js?v=5"></script>
 </body>
 </html>

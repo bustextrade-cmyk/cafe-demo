@@ -6,6 +6,7 @@
   const TG = `https://t.me/${cafe.telegram}`;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+
   const money = (n) => `${Math.round(n).toLocaleString("ru-RU")} ₽`;
   const byId = (id) => menu.find((d) => d.id === id);
 
@@ -150,6 +151,8 @@
   const cartItems = document.getElementById("cart-items");
   const cartTotals = document.getElementById("cart-totals");
   const orderForm = document.getElementById("order-form");
+  const successEl = document.getElementById("order-success");
+  const successText = document.getElementById("order-success-text");
   const toastEl = document.getElementById("toast");
   let toastTimer;
 
@@ -163,6 +166,7 @@
   const renderCart = () => {
     const count = cartCount();
     const totals = computeTotals();
+    const successVisible = successEl && !successEl.hidden;
 
     headerBadge.textContent = count || "";
     headerBadge.dataset.count = String(count);
@@ -172,6 +176,11 @@
     cartBar.setAttribute("aria-hidden", count ? "false" : "true");
     if (count) cartBar.removeAttribute("inert");
     else cartBar.setAttribute("inert", "");
+
+    if (successVisible) return;
+
+    cartItems.hidden = false;
+    if (successEl) successEl.hidden = true;
 
     if (!count) {
       cartItems.innerHTML = `<div class="cart-empty"><p>Корзина пуста</p><p style="margin-top:8px;font-size:.9rem">Добавьте блюда из меню</p></div>`;
@@ -380,15 +389,37 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- order → Telegram stub ---------- */
+  /* ---------- order → site API ---------- */
   const status = document.getElementById("form-status");
+  const submitBtn = document.getElementById("order-submit");
+
   const setStatus = (text, type) => {
     status.textContent = text;
     status.classList.remove("is-ok", "is-err");
     if (type) status.classList.add(type);
   };
 
-  orderForm.addEventListener("submit", (e) => {
+  const showSuccess = (orderId, total) => {
+    orderForm.hidden = true;
+    cartItems.hidden = true;
+    cartTotals.hidden = true;
+    successEl.hidden = false;
+    successText.textContent = `Номер ${orderId} · ${money(total)}. Кафе уже видит заказ в админке.`;
+    headerBadge.textContent = "";
+    headerBadge.dataset.count = "0";
+    cartBar.classList.remove("is-visible");
+    cartBar.setAttribute("aria-hidden", "true");
+    cartBar.setAttribute("inert", "");
+  };
+
+  document.getElementById("order-success-close")?.addEventListener("click", () => {
+    successEl.hidden = true;
+    cartItems.hidden = false;
+    renderCart();
+    setDrawer(false);
+  });
+
+  orderForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!cart.size) {
       setStatus("Корзина пуста.", "is-err");
@@ -413,38 +444,55 @@
     }
 
     const totals = computeTotals();
-    const lines = [...cart.entries()].map(([id, qty]) => {
+    const items = [...cart.entries()].map(([id, qty]) => {
       const d = byId(id);
-      return `• ${d.name} × ${qty} — ${money(d.price * qty)}`;
+      return { id, name: d.name, price: d.price, qty };
     });
 
-    const text = [
-      `Заказ с сайта «${cafe.name}» (демо)`,
-      `Имя: ${name}`,
-      `Телефон: ${phone}`,
-      `Способ: ${fulfillment === "delivery" ? "Доставка" : "Самовывоз"}`,
-      fulfillment === "delivery" ? `Адрес: ${address}` : null,
-      time ? `Время: ${time}` : null,
-      comment ? `Комментарий: ${comment}` : null,
-      "",
-      "Состав:",
-      ...lines,
-      "",
-      `Сумма: ${money(totals.sub)}`,
-      totals.discount ? `Скидка: −${money(totals.discount)}` : null,
-      fulfillment === "delivery" ? `Доставка: ${money(totals.delivery)}` : null,
-      `Итого: ${money(totals.total)}`,
-    ]
-      .filter((x) => x != null)
-      .join("\n");
+    submitBtn.disabled = true;
+    submitBtn.classList.add("is-loading");
+    setStatus("Отправляем заказ…");
 
-    const url = `${TG}?text=${encodeURIComponent(text)}`;
-    const win = window.open(url, "_blank", "noopener,noreferrer");
-    if (!win) {
-      setStatus("Не удалось открыть Telegram. Разрешите всплывающие окна или напишите @Glebvassss.", "is-err");
-      return;
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          fulfillment,
+          address,
+          time,
+          comment,
+          items,
+          totals: {
+            sub: totals.sub,
+            discount: totals.discount,
+            delivery: totals.delivery,
+            total: totals.total,
+          },
+        }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || !payload.ok) {
+        throw new Error(payload.error || "fail");
+      }
+
+      const orderId = payload.order.id;
+      const orderTotal = payload.order.totals.total;
+      cart.clear();
+      orderForm.reset();
+      addressField.classList.remove("is-hidden");
+      addressInput.required = true;
+      showSuccess(orderId, orderTotal);
+      setStatus("");
+      showToast(`Заказ #${orderId} принят`);
+    } catch (err) {
+      setStatus("Не удалось отправить. Запустите server.py на порту 501.", "is-err");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("is-loading");
     }
-    setStatus("Открыли Telegram с текстом заказа. Это демо-заглушка без сервера.", "is-ok");
   });
 
   renderCart();

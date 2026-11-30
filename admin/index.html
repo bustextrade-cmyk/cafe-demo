@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Заказы — Полдень Admin</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ebebe8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-size='18' font-weight='900' fill='%23ebebe8' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css?v=1">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="login" id="login-view">
+    <div class="login__card">
+      <p class="eyebrow">Полдень · админка</p>
+      <h1>Заказы</h1>
+      <p class="lead">Смотрите новые заказы с сайта: доставка и самовывоз.</p>
+      <form id="login-form" autocomplete="on">
+        <label>
+          <span>Логин</span>
+          <input name="username" type="text" value="admin" required autocomplete="username">
+        </label>
+        <label>
+          <span>Пароль</span>
+          <input name="password" type="password" value="" required autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <button class="btn dark" type="submit">Войти</button>
+        <p class="status" id="login-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="dashboard" id="dash-view" hidden>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Полдень</p>
+        <h1>Заказы</h1>
+      </div>
+      <div class="top__actions">
+        <a class="btn ghost" href="/">На сайт</a>
+        <button class="btn" type="button" id="logout-btn">Выйти</button>
+      </div>
+    </header>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="filters" id="filters" role="tablist">
+      <button type="button" class="chip is-active" data-filter="all">Все</button>
+      <button type="button" class="chip" data-filter="new">Новые</button>
+      <button type="button" class="chip" data-filter="cooking">Готовятся</button>
+      <button type="button" class="chip" data-filter="delivery">В пути</button>
+      <button type="button" class="chip" data-filter="done">Готово</button>
+    </div>
+
+    <div class="orders" id="orders"></div>
+    <p class="empty" id="empty" hidden>Заказов пока нет — они появятся, когда гости оформят заказ на сайте.</p>
+    <p class="credit">Демо-сайт сделал <a href="https://t.me/bust1x" target="_blank" rel="noopener noreferrer">@bust1x</a></p>
+  </section>
+
+  <script src="/admin/admin.js?v=1"></script>
+</body>
+</html>
